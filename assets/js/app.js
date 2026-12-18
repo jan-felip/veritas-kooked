@@ -463,8 +463,7 @@
   ];
   const DEADLINE = 'dissabte a les 12 h';
   const sym = (id, cls = 'ico') => `<svg class="${cls}" aria-hidden="true"><use href="#${id}"></use></svg>`;
-  const logoHTML = (cls = '') => `<a class="kk-logo${cls}" href="${P('index')}" aria-label="Veritas Kooked, inici">
-    <span class="kk-logo__top" aria-hidden="true">veritas</span><span class="kk-logo__word" aria-hidden="true">kooked</span></a>`;
+  const logoHTML = (cls = '') => `<a class="kk-logo${cls}" href="${P('index')}" aria-label="Veritas Kooked, inici"><span class="kk-logo__img" aria-hidden="true"></span></a>`;
 
   function renderHeader() {
     const host = $('#site-header');
