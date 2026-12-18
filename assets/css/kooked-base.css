@@ -1,0 +1,285 @@
+/* Veritas Kooked: base compartida (tokens, tipografia, shell, components).
+   Es carrega després de styles.css i components.css. B (index) i C (resta) afegeixen només el seu CSS.
+
+   CLASSES PÚBLIQUES (contracte; no es redefineixen a kooked-home.css ni kooked-inner.css):
+   .kk-container .kk-section .kk-section--lg .kk-center
+   .kk-h1 .kk-h2 .kk-h3 .kk-lead
+   .kk-btn .kk-btn--green .kk-btn--cta .kk-btn--white
+   .kk-pill ([aria-pressed="true"] o .is-on)
+   .kk-card
+   .kk-badge .kk-badge--kit .kk-badge--cuinat
+   .kk-kind (selector segmentat de format dins les targetes de plat)
+   Shell (renderitzat per app.js): .kk-header .kk-burger .kk-logo .kk-tools .kk-tool .kk-count .kk-strip .kk-drawer .kk-footer
+   Tokens: --kk-* i --font-display. Tot el que sobreescriu styles.css va dins body[data-brand="kooked"]. */
+
+@font-face { font-family: "Fields Display"; src: url(../fonts/Fields-Display-Medium.woff2) format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fields Display"; src: url(../fonts/Fields-Display-ExtraBold.woff2) format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: Raleway; src: url(../fonts/Raleway-Regular.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: Raleway; src: url(../fonts/Raleway-Medium.woff2) format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: Raleway; src: url(../fonts/Raleway-SemiBold.woff2) format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: Raleway; src: url(../fonts/Raleway-Bold.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+:root {
+  --kk-primary: #A5C059; --kk-sand: #f5f0e8; --kk-star: #e8c547; --kk-ink: #1a1a1a; --kk-light: #fafaf7;
+  --kk-nav: #D56227; --kk-fill: #B34E19; /* taronja fosc per a fons amb text blanc (contrast AA) */ --kk-cream: #FFF8F0; --kk-tan: #EBC59E; --kk-brown: #9C4914; --kk-card: #A1673F;
+  --kk-orange-band: #C65F1D; --kk-strip: #FDF6EC; --kk-verified: #2d7a3f; --kk-muted: #6b7280;
+  --kk-font: "Raleway", system-ui, sans-serif; --kk-head: "Fields Display", system-ui, sans-serif;
+  --font-display: "Fields Display", system-ui, sans-serif;
+  --kk-r-pill: 9999px; --kk-r-card: 48px; --kk-r-photo: 32px; --kk-r-dish: 16px; --kk-r-sm: 6px;
+  --kk-gutter: 16px;
+  --kk-header-h: 70px;
+
+  /* Variables de styles.css reassignades (ARCH 1.1): els components existents agafen la nova pell */
+  --client-font: "Raleway", system-ui, sans-serif;
+  --black: #1a1a1a;
+  --optimo: #A5C059;
+  --optimo-darker: #7E9A38;
+  --optimo-light: #EEF3DB;
+  --orange: #D56227;
+  --brown-light: #9C4914;
+  --brown-medium: #9C4914;
+  --brown-dark: #7A3910;
+  --beige-light: #FFF8F0;
+  --beige-medium: #EBC59E;
+  --bg-1: #f5f0e8;
+  --bg-3: #FFF8F0;
+  --grey: #3d3a38;
+  --grey-dark: #6b7280;
+  --grey-light: #e5e7eb;
+  --button-radius: 9999px;
+  --button-radius-sm: 9999px;
+  --box-shadow-1: none; --box-shadow-2: none;
+}
+@media (min-width: 640px) { :root { --kk-gutter: 24px; } }
+@media (min-width: 768px) { :root { --kk-header-h: 88px; } }
+@media (min-width: 1024px) { :root { --kk-gutter: 32px; } }
+
+/* ---------- Base ---------- */
+body[data-brand="kooked"] { background: var(--kk-cream); color: var(--kk-ink); font-family: var(--kk-font); font-size: 16px; line-height: 24px; }
+body[data-brand="kooked"] :where(h1, h2, h3) { font-family: var(--kk-head); font-weight: 800; color: var(--kk-ink); }
+body[data-brand="kooked"] a:focus-visible, body[data-brand="kooked"] button:focus-visible, body[data-brand="kooked"] input:focus-visible { outline: 2px solid var(--kk-brown); outline-offset: 2px; }
+body[data-brand="kooked"] #site-header, body[data-brand="kooked"] #site-footer { display: contents; }
+body.no-scroll { overflow: hidden; }
+
+/* ---------- Layout i tipografia ---------- */
+.kk-container { width: 100%; max-width: 1024px; margin-inline: auto; padding-inline: var(--kk-gutter); }
+.kk-section { padding-block: 32px; }
+@media (min-width: 768px) { .kk-section--lg { padding-block: 80px; } }
+.kk-center { text-align: center; }
+.kk-h1, .kk-h2 { font-family: var(--kk-head); font-weight: 800; color: var(--kk-ink); font-size: 1.875rem; line-height: 36px; margin: 0 0 12px; }
+.kk-h2 { text-align: center; margin-bottom: 40px; }
+.kk-h3 { font-family: var(--kk-head); font-weight: 800; color: var(--kk-ink); font-size: 1.125rem; line-height: 28px; margin: 0 0 8px; }
+@media (min-width: 768px) { .kk-h1, .kk-h2 { font-size: 2.25rem; line-height: 40px; } }
+.kk-lead { font: 400 1rem/24px var(--kk-font); max-width: 672px; margin: 0 0 16px; }
+.kk-center .kk-lead { margin-inline: auto; }
+
+/* ---------- Botons ---------- */
+.kk-btn, .kk-btn--green, .kk-btn--cta, .kk-btn--white {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 12px 32px;
+  border: 2px solid var(--kk-brown); border-radius: var(--kk-r-pill); background: #fff; color: var(--kk-brown);
+  font: 600 1rem/24px var(--kk-font); letter-spacing: 0; text-align: center; text-decoration: none; cursor: pointer;
+  transition: background-color .15s, color .15s, border-color .15s;
+}
+.kk-btn:hover { background: var(--kk-tan); text-decoration: none; }
+.kk-btn--green { background: var(--kk-primary); border-color: var(--kk-primary); color: var(--kk-ink); }
+.kk-btn--green:hover { background: #94ae4b; border-color: #94ae4b; }
+.kk-btn--cta { background: var(--kk-fill); border-color: var(--kk-fill); color: #fff; border-radius: 32px; padding: 14px 32px 16px; font-size: 1rem; }
+.kk-btn--cta:hover { background: #bd531d; border-color: #bd531d; }
+@media (min-width: 768px) { .kk-btn--cta { padding: 16px 48px; font-size: 1.25rem; line-height: 28px; } }
+.kk-btn--white { background: #fff; border-color: #fff; color: var(--kk-brown); }
+.kk-btn--white:hover { background: var(--kk-cream); }
+
+.kk-pill {
+  display: inline-flex; align-items: center; justify-content: center; border: 1px solid #e5e7eb; border-radius: var(--kk-r-pill);
+  background: #fff; color: var(--kk-brown); font: 500 .875rem/20px var(--kk-font); padding: 6px 16px; cursor: pointer;
+}
+.kk-pill[aria-pressed="true"], .kk-pill.is-on { background: var(--kk-fill); border-color: var(--kk-fill); color: #fff; }
+
+.kk-card { background: #fff; border: 1px solid var(--kk-tan); border-radius: 32px; padding: 24px; }
+@media (min-width: 768px) { .kk-card { padding: 32px; } }
+
+.kk-badge { display: inline-flex; align-items: center; font: 700 .75rem/16px var(--kk-font); padding: 4px 10px; border-radius: var(--kk-r-pill); white-space: nowrap; }
+.kk-badge--kit { background: var(--kk-primary); color: var(--kk-ink); }
+.kk-badge--cuinat { background: var(--kk-brown); color: #fff; }
+
+/* Selector segmentat de format (targeta de plat) */
+.kk-kind { display: flex; padding: 3px; gap: 2px; border: 1px solid var(--kk-tan); border-radius: var(--kk-r-pill); background: var(--kk-cream); }
+.kk-kind button { flex: 1 1 0; min-height: 32px; padding: 4px 8px; border-radius: var(--kk-r-pill); font: 600 .75rem/16px var(--kk-font); color: var(--kk-brown); text-align: center; }
+.kk-kind button[aria-pressed="true"] { background: var(--kk-brown); color: #fff; }
+.kk-kind button[data-kind="kit"][aria-pressed="true"] { background: var(--kk-primary); color: var(--kk-ink); }
+.kk-kind button[disabled] { opacity: .4; cursor: not-allowed; }
+.kk-save { font: 600 .75rem/16px var(--kk-font); color: var(--kk-verified); }
+
+/* =========================================================
+   SHELL: capçalera
+   ========================================================= */
+body[data-brand="kooked"] .kk-header {
+  position: sticky; top: 0; z-index: 50; width: 100%; height: var(--kk-header-h);
+  background: var(--kk-nav) url(../img/kk/nav-frame.svg) center / cover no-repeat; color: #fff; transition: transform .35s;
+}
+body[data-brand="kooked"] .kk-header.is-hidden { transform: translateY(-100%); }
+.kk-header__bar { position: relative; height: 100%; display: flex; align-items: center; justify-content: space-between; padding-inline: var(--kk-gutter); }
+.kk-burger, .kk-tool {
+  position: relative; display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 8px; border-radius: var(--kk-r-pill);
+  color: #fff; text-decoration: none;
+}
+.kk-burger:hover, .kk-tool:hover { background: rgba(255, 255, 255, .15); text-decoration: none; color: #fff; }
+.kk-burger .ico, .kk-tool .ico { width: 24px; height: 24px; }
+.kk-tools { display: flex; align-items: center; gap: 8px; }
+body[data-brand="kooked"] .kk-tool.hlink { display: none; flex-direction: row; align-items: center; justify-content: center; padding: 8px; font-size: .875rem; font-weight: 600; width: 40px; }
+@media (min-width: 640px) { body[data-brand="kooked"] .kk-tool.hlink { display: inline-flex; } }
+body[data-brand="kooked"] .kk-tool .hlabel { display: none; }
+.kk-tool[aria-current="page"] { background: rgba(255, 255, 255, .2); }
+.kk-count {
+  position: absolute; top: 0; right: 0; display: grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px;
+  border-radius: var(--kk-r-pill); background: var(--kk-brown); color: #fff; font: 700 .6875rem/1 var(--kk-font);
+}
+.kk-count[hidden] { display: none; }
+
+/* Logo de text */
+.kk-logo { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; color: #fff; text-decoration: none; }
+.kk-logo:hover { text-decoration: none; }
+.kk-logo__top { font: 700 .6875rem/12px var(--kk-font); letter-spacing: .28em; padding-left: .28em; text-transform: uppercase; order: 2; margin-top: 2px; }
+.kk-logo__word { font: 800 2.25rem/1 var(--kk-head); letter-spacing: -.01em; order: 1; }
+.kk-header .kk-logo { position: absolute; left: 50%; top: 7px; transform: translateX(-50%); width: 126px; height: 56px; justify-content: center; }
+@media (min-width: 768px) {
+  .kk-header .kk-logo { top: 12px; width: 144px; height: 64px; }
+  .kk-logo__word { font-size: 2.5rem; }
+  body[data-brand="kooked"] .kk-tool.hlink { display: inline-flex; width: auto; white-space: nowrap; padding: 8px 12px; gap: 6px; border-radius: var(--kk-r-pill); }
+  body[data-brand="kooked"] .kk-tool .hlabel { display: inline; color: #fff; }
+}
+.kk-logo--footer { color: var(--kk-orange-band); align-items: flex-start; }
+.kk-logo--footer .kk-logo__word { font-size: 3.5rem; }
+.kk-logo--footer .kk-logo__top { color: var(--kk-brown); }
+.kk-logo--drawer { color: var(--kk-brown); }
+.kk-logo--drawer .kk-logo__word { font-size: 1.75rem; }
+.kk-logo--drawer .kk-logo__top { font-size: .5625rem; line-height: 10px; }
+
+/* Franja del termini */
+.kk-strip {
+  display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; min-height: 44px; padding: 8px var(--kk-gutter);
+  background: var(--kk-strip); color: var(--kk-brown); font: 400 .875rem/20px var(--kk-font); text-align: center;
+}
+.kk-strip strong { font-weight: 700; }
+.kk-strip svg { width: 20px; height: 20px; flex: none; }
+@media (min-width: 768px) { .kk-strip { font-size: 1.125rem; line-height: 28px; } }
+
+/* ---------- Menú lateral ---------- */
+.kk-drawer-bg { position: fixed; inset: 0; z-index: 90; background: rgba(0, 0, 0, .4); opacity: 0; pointer-events: none; transition: opacity .25s; }
+.kk-drawer-bg.open { opacity: 1; pointer-events: auto; }
+.kk-drawer {
+  position: fixed; inset: 0 auto 0 0; z-index: 100; display: flex; flex-direction: column; width: min(288px, 100vw); height: 100vh;
+  background: var(--kk-light); box-shadow: 0 0 24px rgba(0, 0, 0, .2); transform: translateX(-100%); visibility: hidden;
+  transition: transform .25s, visibility 0s .25s;
+}
+.kk-drawer.open { transform: none; visibility: visible; transition: transform .25s; }
+.kk-drawer__top { display: flex; align-items: center; justify-content: space-between; height: 73px; padding: 16px; border-bottom: 1px solid #e5e7eb; }
+.kk-drawer__top button { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--kk-r-pill); color: var(--kk-ink); }
+.kk-drawer__top button:hover { background: var(--kk-sand); }
+.kk-drawer__nav { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 16px; overflow: auto; }
+.kk-drawer__nav ul { display: flex; flex-direction: column; gap: 2px; }
+.kk-drawer__nav li a { display: flex; align-items: center; min-height: 48px; padding: 12px; border-radius: var(--kk-r-sm); font: 500 1rem/24px var(--kk-font); color: var(--kk-ink); text-decoration: none; }
+.kk-drawer__nav li a:hover, .kk-drawer__nav li a[aria-current="page"] { background: var(--kk-sand); text-decoration: none; }
+.kk-drawer__cta { margin-top: auto; }
+.kk-drawer__login { text-align: center; padding: 8px; font: 600 1rem/24px var(--kk-font); color: #6f8a2b; }
+
+/* =========================================================
+   SHELL: peu
+   ========================================================= */
+.kk-footer { background: var(--kk-cream); color: var(--kk-ink); font: 400 .875rem/20px var(--kk-font); }
+.kk-footer__in { max-width: 1280px; margin-inline: auto; padding: 64px 24px 16px; }
+.kk-footer__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 24px; }
+.kk-footer__col { display: flex; flex-direction: column; }
+.kk-footer__col--main { gap: 0; }
+.kk-footer__col--main a { padding: 4px 0; font-weight: 700; color: var(--kk-ink); text-decoration: none; }
+.kk-footer__h { margin: 0 0 20px; font: 700 .875rem/20px var(--kk-font); color: var(--kk-ink); }
+.kk-footer__col li { padding: 4px 0; }
+.kk-footer a { color: var(--kk-ink); text-decoration: none; }
+.kk-footer a:hover { text-decoration: underline; }
+.kk-footer__brand { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 16px; }
+.kk-footer__social { display: flex; gap: 32px; }
+.kk-footer__social .ico { width: 20px; height: 20px; }
+.kk-footer__bottom { display: flex; flex-direction: column-reverse; gap: 16px; margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--kk-tan); font-size: .75rem; line-height: 18px; }
+.kk-footer__copy { margin: 0; }
+.kk-footer .footer__reset { margin-left: 4px; text-decoration: underline; text-underline-offset: 2px; }
+.kk-footer__pay { display: flex; gap: 8px; }
+.kk-footer__pay img { width: 44px; height: 28px; border: 1px solid #e5e7eb; border-radius: 4px; background: #fff; }
+@media (min-width: 640px) { .kk-footer__bottom { flex-direction: row; justify-content: space-between; align-items: center; } }
+@media (min-width: 768px) { .kk-footer__in { padding-inline: 32px; } }
+@media (min-width: 1024px) {
+  .kk-footer__cols { grid-template-columns: minmax(0, 112px) minmax(0, 299px) minmax(0, 1fr) minmax(0, 237px); gap: 24px; }
+  .kk-footer__brand { grid-column: auto; align-items: flex-end; justify-self: end; width: 237px; }
+  .kk-footer__brand .kk-logo { align-items: flex-end; }
+}
+
+/* =========================================================
+   Components existents, amb la pell Kooked (només color, tipus i radi)
+   ========================================================= */
+body[data-brand="kooked"] .btn { font-family: var(--kk-font); letter-spacing: 0; font-weight: 600; border-radius: var(--kk-r-pill); }
+body[data-brand="kooked"] .btn--primary { background: var(--kk-primary); border-color: var(--kk-primary); color: var(--kk-ink); }
+body[data-brand="kooked"] .btn--primary:hover { background: #94ae4b; border-color: #94ae4b; color: var(--kk-ink); }
+body[data-brand="kooked"] .btn--ghost, body[data-brand="kooked"] .btn--green { background: #fff; border: 2px solid var(--kk-brown); color: var(--kk-brown); }
+body[data-brand="kooked"] .btn--ghost:hover, body[data-brand="kooked"] .btn--green:hover { background: var(--kk-tan); color: var(--kk-brown); }
+body[data-brand="kooked"] .btn[disabled] { background: #fff; border-color: #cfcfcf; color: #8a8a8a; }
+
+body[data-brand="kooked"] .chip { border-color: #e5e7eb; color: var(--kk-brown); font-family: var(--kk-font); }
+body[data-brand="kooked"] .chip:hover { border-color: var(--kk-brown); }
+body[data-brand="kooked"] .chip[aria-pressed="true"], body[data-brand="kooked"] .chip--local[aria-pressed="true"] { background: var(--kk-fill); border-color: var(--kk-fill); color: #fff; }
+body[data-brand="kooked"] .chip--local { border-color: #e5e7eb; color: var(--kk-brown); }
+body[data-brand="kooked"] .day[aria-pressed="true"] { background: var(--kk-fill); border-color: var(--kk-fill); }
+body[data-brand="kooked"] .day { border-radius: 16px; border-color: #e5e7eb; }
+body[data-brand="kooked"] .day[aria-pressed="true"] small { color: #fff; }
+body[data-brand="kooked"] .tag { background: var(--kk-sand); color: var(--kk-ink); }
+body[data-brand="kooked"] .local { background: var(--kk-primary); color: var(--kk-ink); }
+
+/* Targeta de plat */
+body[data-brand="kooked"] .dish { background: #fff; border: 1px solid var(--kk-tan); border-radius: var(--kk-r-dish); box-shadow: none; }
+body[data-brand="kooked"] .dish:hover { box-shadow: none; border-color: var(--kk-brown); }
+body[data-brand="kooked"] .dish__name { font-family: var(--kk-font); font-weight: 700; color: var(--kk-ink); }
+body[data-brand="kooked"] .dish__img .kk-badge { position: absolute; bottom: 8px; left: 8px; z-index: 1; }
+body[data-brand="kooked"] .dish .kk-kind { margin-block: 2px; }
+body[data-brand="kooked"] .dish .price { font-weight: 700; color: var(--kk-ink); }
+body[data-brand="kooked"] .dish__deliver .ico { color: var(--kk-nav); }
+body[data-brand="kooked"] .week-item .kk-badge { margin-left: auto; font-size: .6875rem; padding: 2px 8px; }
+body[data-brand="kooked"] .week-item .kk-badge + button { margin-left: 0; }
+body[data-brand="kooked"] .week-item img { border-radius: 8px; }
+
+/* Targeta de productor */
+body[data-brand="kooked"] .pcard { background: #fff; border: 1px solid var(--kk-tan); border-radius: var(--kk-r-dish); box-shadow: none; }
+body[data-brand="kooked"] .pcard:hover { box-shadow: none; border-color: var(--kk-brown); }
+body[data-brand="kooked"] .pcard h3 { font-family: var(--kk-font); font-weight: 700; }
+
+/* Segells de proximitat */
+body[data-brand="kooked"] .seal--camp { background: var(--kk-verified); color: #fff; }
+body[data-brand="kooked"] .seal--km0 { background: var(--kk-primary); color: var(--kk-ink); }
+body[data-brand="kooked"] .seal--cat { background: var(--kk-tan); color: #6b3410; }
+body[data-brand="kooked"] .seal--home { background: var(--kk-fill); color: #fff; }
+
+/* Targetes genèriques, camps, avisos */
+body[data-brand="kooked"] .card { border: 1px solid var(--kk-tan); border-radius: 32px; box-shadow: none; }
+body[data-brand="kooked"] .card--cream { background: var(--kk-cream); }
+body[data-brand="kooked"] .field input, body[data-brand="kooked"] .field select { border-radius: var(--kk-r-pill); border: 2px solid var(--kk-tan); }
+body[data-brand="kooked"] .field input:focus, body[data-brand="kooked"] .field select:focus { border-color: var(--kk-brown); }
+body[data-brand="kooked"] .check-cp { border: 2px solid var(--kk-tan); box-shadow: none; }
+
+/* Avisos i diàlegs */
+body[data-brand="kooked"] .toast { background: var(--kk-ink); color: #fff; font-family: var(--kk-font); box-shadow: none; }
+body[data-brand="kooked"] .pdlg { border-radius: 24px; box-shadow: 0 0 24px rgba(0, 0, 0, .2); overflow: hidden; }
+body[data-brand="kooked"] .pdlg__head { background: var(--kk-cream); }
+body[data-brand="kooked"] .pdlg__head h2, body[data-brand="kooked"] .pdlg__body h2 { font-family: var(--kk-head); font-weight: 800; }
+body[data-brand="kooked"] .pdlg__eyebrow { color: var(--kk-brown); }
+body[data-brand="kooked"] .pdlg::backdrop { background: rgba(0, 0, 0, .4); }
+
+@media (prefers-reduced-motion: reduce) {
+  .kk-header, .kk-drawer, .kk-drawer-bg { transition: none; }
+}
+
+/* El mapa no pot fer créixer la pàgina: les capes de Leaflet queden dins de la caixa */
+body[data-brand="kooked"] .storemap { overflow: hidden; contain: paint; }
+/* Targeta de productor: el segell baixa de línia si no hi cap */
+body[data-brand="kooked"] .pcard { min-width: 0; }
+body[data-brand="kooked"] .pcard__head { flex-wrap: wrap; gap: 8px; }
+body[data-brand="kooked"] .pcard .seal { max-width: 100%; }
+
+/* Lenis fa el scroll suau: el del navegador ha d'estar apagat perquè no es barallin */
+html.lenis, html.lenis body { scroll-behavior: auto; }

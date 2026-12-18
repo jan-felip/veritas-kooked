@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrega · Veritas Kooked</title>
+  <link rel="icon" href="../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="../assets/css/map.css">
+  <link rel="stylesheet" href="../assets/vendor/lenis/lenis.css">
+  <link rel="stylesheet" href="../assets/css/kooked-base.css">
+  <link rel="stylesheet" href="../assets/css/kooked-inner.css">
+  <script src="../assets/js/sprite.js" defer></script>
+  <script src="../assets/data/botigues.js" defer></script>
+  <script src="../assets/data/codis-postals.js" defer></script>
+  <script src="../assets/vendor/leaflet/leaflet.js" defer></script>
+  <script src="../assets/js/map.js" defer></script>
+  <script src="../assets/js/address.js" defer></script>
+  <script src="../assets/js/app.js" defer></script>
+  <script src="../assets/vendor/lenis/lenis.min.js" defer></script>
+  <script src="../assets/js/scroll.js" defer></script>
+</head>
+<body data-page="entrega" data-brand="kooked">
+  <div id="site-header"></div>
+
+  <main id="main" class="kk-inner kk-inner--entrega">
+    <section class="kk-container kk-section">
+      <header class="kk-page-head">
+        <h1 class="kk-h1">De la botiga a casa</h1>
+        <p class="kk-lead">Els kits i els plats ja cuinats surten de la botiga Veritas del teu barri. Els ja cuinats es fan a la cuina de Veritas de Lliçà d'Amunt. Des de la botiga te'ls portem, a un màxim de 5 km.</p>
+      </header>
+
+      <div class="kk-layout">
+        <div>
+          <form class="check-cp kk-cpform" id="cpDelForm">
+            <label for="cpDel" class="skip">Adreça o codi postal</label>
+            <input id="cpDel" type="text" maxlength="120" placeholder="Carrer, número i poble, o codi postal" autocomplete="street-address">
+            <button class="kk-btn kk-btn--green" type="submit">Canvia</button>
+          </form>
+          <button class="kk-btn kk-btn--small" type="button" id="gpsBtnDel">Fes servir la meva ubicació</button>
+          <p class="cp-result" id="cpDelResult" aria-live="polite"></p>
+
+          <div class="kk-card kk-storebox" id="storeBox" aria-live="polite"></div>
+
+          <div class="storemap kk-map" id="storeMap" role="region" aria-label="Mapa de botigues Veritas"></div>
+          <p class="kk-small" id="storeMapNote">Distàncies en línia recta. Mapa: OpenStreetMap.</p>
+
+          <h2 class="kk-h3 kk-mt">Botigues més properes</h2>
+          <ol class="storelist" id="storeList"></ol>
+
+          <h2 class="kk-h3 kk-mt">Com el vols rebre?</h2>
+          <div class="options kk-options" id="options">
+            <label class="option"><input type="radio" name="del" value="glovo"><span><b>Glovo</b><br><small class="muted">25–35 min · bossa amb segell de producte local</small></span><span class="tag">21:00</span></label>
+            <label class="option"><input type="radio" name="del" value="uber"><span><b>Uber Eats</b><br><small class="muted">20–30 min · avís amb el nom de la teva botiga Veritas</small></span><span class="tag">21:00</span></label>
+            <label class="option"><input type="radio" name="del" value="justeat"><span><b>Just Eat</b><br><small class="muted">30–40 min</small></span><span class="tag">21:15</span></label>
+            <label class="option"><input type="radio" name="del" value="botiga"><span><b>Recollida a botiga</b><br><small class="muted">Passa-hi quan et vagi bé</small></span><span class="tag">fins 21:30</span></label>
+            <label class="option"><input type="radio" name="del" value="taquilla"><span><b>Taquilla al campus</b><br><small class="muted">Per al dinar de cada dia</small></span><span class="tag">14:00</span></label>
+          </div>
+        </div>
+
+        <aside class="kk-aside kk-aside--stack">
+          <div>
+            <h2 class="kk-h3">L'avís que rebràs</h2>
+            <div class="push" id="riderText" aria-live="polite"></div>
+          </div>
+          <div>
+            <h2 class="kk-h3">L'adhesiu de la bossa</h2>
+            <div class="sticker" id="bagSticker"></div>
+          </div>
+          <div class="kk-card">
+            <h2 class="kk-h3">Seguiment d'avui</h2>
+            <p class="kk-small" id="orderInfo"></p>
+            <ol class="track" id="track">
+              <li class="done">Comanda a punt a la teva botiga</li>
+              <li>El repartidor la recull</li>
+              <li>De camí: menys de 5 km</li>
+              <li>A casa. Bon profit</li>
+            </ol>
+            <button class="kk-btn kk-btn--cta kk-btn--block" id="simBtn">Simula l'entrega</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

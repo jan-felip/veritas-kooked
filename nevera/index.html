@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La meva nevera · Veritas Kooked</title>
+  <link rel="icon" href="../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/vendor/lenis/lenis.css">
+  <link rel="stylesheet" href="../assets/css/kooked-base.css">
+  <link rel="stylesheet" href="../assets/css/kooked-inner.css">
+  <script src="../assets/js/sprite.js" defer></script>
+  <script src="../assets/data/botigues.js" defer></script>
+  <script src="../assets/data/codis-postals.js" defer></script>
+  <script src="../assets/js/address.js" defer></script>
+  <script src="../assets/js/app.js" defer></script>
+  <script src="../assets/vendor/lenis/lenis.min.js" defer></script>
+  <script src="../assets/js/scroll.js" defer></script>
+</head>
+<body data-page="nevera" data-brand="kooked">
+  <div id="site-header"></div>
+
+  <main id="main" class="kk-inner kk-inner--nevera">
+    <section class="kk-container kk-section">
+      <header class="kk-page-head">
+        <h1 class="kk-h1">Què tens a la nevera?</h1>
+        <p class="kk-lead">Marca-ho i et proposem plats que ho aprofitin. Així llences menys menjar.</p>
+      </header>
+
+      <div class="kk-layout">
+        <div>
+          <div class="kk-menu__bar">
+            <h2 class="kk-h3 kk-menu__day">Tinc <span id="fridgeCount">0</span> coses</h2>
+            <button class="kk-btn" id="emptyBtn">La tinc buida</button>
+          </div>
+          <div class="fridge-grid kk-fridge" id="fridgeGrid" role="group" aria-label="Aliments que tinc"></div>
+        </div>
+
+        <aside class="kk-card kk-aside" aria-label="Preferències">
+          <h2 class="kk-h3">Les meves preferències</h2>
+          <p class="kk-small">Les fem servir per ordenar les propostes.</p>
+          <label class="checkline"><input type="checkbox" data-pref="quick"> <span><b>Poc temps</b><br><small class="muted">Arribo a casa tard i amb poc temps</small></span></label>
+          <label class="checkline"><input type="checkbox" data-pref="gym"> <span><b>Faig esport</b><br><small class="muted">Plats amb més proteïna</small></span></label>
+          <label class="checkline"><input type="checkbox" data-pref="veggie"> <span><b>Vegetarià</b></span></label>
+          <p class="kk-small">Les dades de la nevera només serveixen per al teu menú. Es guarden en aquest navegador i les pots esborrar quan vulguis.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="kk-container kk-section">
+      <h2 class="kk-h2">Propostes per a tu</h2>
+      <p class="kk-lead kk-center">Cada proposta diu per què te la fem.</p>
+      <div id="suggestList" class="kk-suggest" aria-live="polite"></div>
+      <p class="kk-center kk-mt"><a class="kk-btn kk-btn--cta" href="../menu/">Veure la meva setmana</a></p>
+    </section>
+
+    <section class="kk-band">
+      <div class="kk-container">
+        <h2 class="kk-h2">Un berenar més bo</h2>
+        <p class="kk-lead kk-center" id="snackTip"></p>
+        <div class="kk-snacks grid grid-4" id="snackGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

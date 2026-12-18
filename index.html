@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inici · Veritas Kooked</title>
+  <meta name="description" content="Veritas Kooked: kits per cuinar en 15 minuts o plats ja cuinats, amb ingredients eco de productors propers, des de la teva botiga Veritas.">
+  <link rel="icon" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="assets/css/map.css">
+  <link rel="stylesheet" href="assets/vendor/lenis/lenis.css">
+  <link rel="stylesheet" href="assets/css/kooked-base.css">
+  <link rel="stylesheet" href="assets/css/kooked-home.css">
+  <script src="assets/js/sprite.js" defer></script>
+  <script src="assets/data/botigues.js" defer></script>
+  <script src="assets/data/codis-postals.js" defer></script>
+  <script src="assets/vendor/leaflet/leaflet.js" defer></script>
+  <script src="assets/js/map.js" defer></script>
+  <script src="assets/js/address.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/vendor/lenis/lenis.min.js" defer></script>
+  <script src="assets/js/scroll.js" defer></script>
+  <script src="assets/js/home.js" defer></script>
+</head>
+<body data-page="index" data-brand="kooked">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="kh-hero" aria-labelledby="heroTitle">
+      <img class="kh-hero__img" src="assets/img/kk/hero-homepage.webp" alt="Plats de Veritas Kooked sobre una taula, amb verdures fresques" width="1440" height="700" fetchpriority="high">
+      <div class="kh-badge kh-badge--brown">Kit en 15&nbsp;min o ja cuinat</div>
+      <div class="kh-badge kh-badge--cream">Des de 7&nbsp;&euro; per &agrave;pat, pausa o cancel·la quan vulguis</div>
+      <h1 class="kh-hero__title" id="heroTitle">Cuina-ho tu o rep-ho cuinat. Ingredients eco de productors propers, des de la teva botiga Veritas.</h1>
+      <div class="kh-hero__actions">
+        <a class="kk-btn" href="menu/">Veure el men&uacute;</a>
+        <a class="kk-btn" href="plans/">Comen&ccedil;a avui</a>
+      </div>
+    </section>
+
+    <!-- PORTA D'ADREÇA -->
+    <section class="kh-gate" aria-labelledby="gateTitle">
+      <div class="kh-gate__card">
+        <h2 class="kh-gate__title" id="gateTitle">Arribem a casa teva?</h2>
+        <form class="kh-gate__form" id="cpForm" aria-label="Comprova si arribem a casa teva">
+          <label for="cp" class="skip">Adre&ccedil;a o codi postal</label>
+          <input id="cp" type="text" maxlength="120" placeholder="Carrer, n&uacute;mero i poble, o codi postal" autocomplete="street-address">
+          <button class="kk-btn kk-btn--green" type="submit">Comprova</button>
+        </form>
+        <p class="kh-gate__result cp-result" id="cpResult" aria-live="polite"></p>
+        <button class="kh-gate__gps" type="button" id="gpsBtn">Fes servir la meva ubicaci&oacute;</button>
+      </div>
+    </section>
+
+    <!-- PER QUÈ -->
+    <section class="kk-section kh-why" aria-labelledby="whyTitle">
+      <div class="kk-container">
+        <h2 class="kk-h2" id="whyTitle">Per qu&egrave; Veritas Kooked?</h2>
+        <ul class="kh-why__grid">
+          <li class="kh-why__card">
+            <img src="assets/img/kk/rapido.png" alt="" width="40" height="40">
+            <h3>Dos formats</h3>
+            <p>Kit per cuinar en 15 minuts o plat ja cuinat. Ho tries per plat.</p>
+          </li>
+          <li class="kh-why__card">
+            <img src="assets/img/kk/facil.png" alt="" width="40" height="40">
+            <h3>F&agrave;cil</h3>
+            <p>Reps el men&uacute; a casa o el reculls a la teva botiga Veritas.</p>
+          </li>
+          <li class="kh-why__card">
+            <img src="assets/img/kk/saludable.png" alt="" width="40" height="40">
+            <h3>De proximitat</h3>
+            <p>Ingredients eco de productors a menys de 100&nbsp;km.</p>
+          </li>
+          <li class="kh-why__card">
+            <img src="assets/img/kk/flexible.png" alt="" width="40" height="40">
+            <h3>Flexible</h3>
+            <p>Canvia o pausa la comanda fins dissabte a les 12&nbsp;h.</p>
+          </li>
+        </ul>
+        <p class="kh-cta-row"><a class="kk-btn kk-btn--green" href="plans/">Gaudeix-ne ja</a></p>
+      </div>
+    </section>
+
+    <!-- AIXÍ DE FÀCIL -->
+    <section class="kk-section kh-easy" aria-labelledby="easyTitle">
+      <div class="kk-container">
+        <div class="kh-easy__box">
+          <h2 class="kk-h2" id="easyTitle">Aix&iacute; de f&agrave;cil</h2>
+          <ol class="kh-easy__grid">
+            <li class="kh-step"><span class="kh-step__n" aria-hidden="true">1</span><h3>Tria el pla</h3><p>Setmanal, mensual o trimestral, amb 5, 7 o 10 &agrave;pats.</p></li>
+            <li class="kh-step"><span class="kh-step__n" aria-hidden="true">2</span><h3>Tria kit o cuinat</h3><p>Per a cada plat decideixes si el vols per cuinar o ja fet.</p></li>
+            <li class="kh-step"><span class="kh-step__n" aria-hidden="true">3</span><h3>Rep el teu men&uacute;</h3><p>A la nevera de casa, amb entrega a domicili o recollida a la botiga.</p></li>
+            <li class="kh-step"><span class="kh-step__n" aria-hidden="true">4</span><h3>Disfruta</h3><p>Cuina en 15 minuts o escalfa i a taula.</p></li>
+          </ol>
+          <p class="kh-cta-row"><a class="kk-btn" href="plans/">Com funciona</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUÈ ÉS UN KIT -->
+    <section class="kk-section kh-kit" aria-labelledby="kitTitle">
+      <div class="kk-container">
+        <div class="kk-center">
+          <h2 class="kk-h2" id="kitTitle">Qu&egrave; &eacute;s un kit? I qu&egrave; &eacute;s ja cuinat?</h2>
+          <p class="kk-lead">Un kit porta els ingredients mesurats i la recepta impresa: ho cuines tu en 15 minuts. Un plat ja cuinat surt de la cuina de Veritas a Lli&ccedil;&agrave; d'Amunt i nom&eacute;s cal escalfar-lo.</p>
+        </div>
+        <div class="kh-kit__photos">
+          <img src="assets/img/kk/que-es-un-kit_1.webp" alt="Ingredients del kit, mesurats i separats" width="302" height="226" loading="lazy">
+          <img src="assets/img/kk/que-es-un-kit_2.webp" alt="Cuinant el kit a casa en uns minuts" width="302" height="226" loading="lazy">
+          <img src="assets/img/kk/que-es-un-kit_3.webp" alt="Plat acabat a taula" width="302" height="226" loading="lazy">
+        </div>
+        <div class="kh-kit__cards">
+          <article class="kk-card kh-kind">
+            <span class="kk-badge kk-badge--kit">Kit per cuinar</span>
+            <h3 class="kk-h3">Cuines tu, sense pensar</h3>
+            <p>Ingredients eco mesurats, part ja preparada i la recepta impresa. Uns 15 minuts de cuina. Surt 2&nbsp;&euro; m&eacute;s barat per &agrave;pat.</p>
+          </article>
+          <article class="kk-card kh-kind">
+            <span class="kk-badge kk-badge--cuinat">Ja cuinat</span>
+            <h3 class="kk-h3">Llest per escalfar</h3>
+            <p>El plat el cuinem nosaltres i arriba des de la botiga Veritas m&eacute;s propera, a menys de 5&nbsp;km de casa.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOTA PROTOTIP (sense ressenyes inventades) -->
+    <section class="kh-note" aria-label="Sobre aquest prototip">
+      <div class="kk-container">
+        <p><strong>Prototip.</strong> Encara no hi ha clients reals, per aix&ograve; no mostrem opinions. Productors, preus i dist&agrave;ncies s&oacute;n d'exemple.</p>
+      </div>
+    </section>
+
+    <!-- CARRUSEL DE PLATS -->
+    <section class="kh-dishes" aria-labelledby="dishesTitle" aria-roledescription="carrusel">
+      <h2 class="kk-h2" id="dishesTitle">Els nostres plats</h2>
+      <div class="kh-car" id="kkTrack" tabindex="0" role="group" aria-label="Plats de la setmana. Fes servir les fletxes esquerra i dreta."></div>
+      <div class="kh-car__ctl">
+        <button class="kh-car__btn" type="button" id="kkPrev" aria-label="Plat anterior"><svg viewBox="0 0 24 24" width="48" height="48" aria-hidden="true"><path d="M14.5 6.5 9 12l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <p class="kh-car__info" id="kkInfo" aria-live="polite"></p>
+        <button class="kh-car__btn" type="button" id="kkNext" aria-label="Plat seg&uuml;ent"><svg viewBox="0 0 24 24" width="48" height="48" aria-hidden="true"><path d="M9.5 6.5 15 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <p class="kh-cta-row"><a class="kk-btn kk-btn--white" href="menu/">Veure el men&uacute; de la setmana</a></p>
+    </section>
+
+    <!-- PRODUCTORS -->
+    <section class="kk-section kh-prod" aria-labelledby="prodTitle">
+      <div class="kk-container">
+        <h2 class="kk-h2" id="prodTitle">Productors propers</h2>
+        <div class="grid grid-4" id="homeProducers"></div>
+        <p class="kh-cta-row" id="homeProducersMore"><a class="kk-btn" href="productors/">Coneix tots els productors</a></p>
+      </div>
+    </section>
+
+    <!-- MAPA -->
+    <section class="kk-section kh-map" aria-labelledby="mapTitle">
+      <div class="kk-container">
+        <h2 class="kk-h2" id="mapTitle">Disponibilitat del servei</h2>
+        <p class="kk-lead kk-center">Veritas t&eacute; 102 botigues. Escriu l'adre&ccedil;a o el codi postal a dalt, o comparteix la ubicaci&oacute;, i et diem quina &eacute;s la m&eacute;s propera.</p>
+        <div class="storemap" id="homeMap" role="region" aria-label="Mapa de botigues Veritas"></div>
+      </div>
+    </section>
+
+    <!-- PLANS -->
+    <section class="kk-section kk-section--lg kh-plans" aria-labelledby="plansTitle">
+      <div class="kk-container">
+        <h2 class="kk-h2" id="plansTitle">Veure plans</h2>
+        <div class="kh-plans__card">
+          <p class="kh-plans__price">Des de <strong>7,00&nbsp;&euro;</strong> / &agrave;pat</p>
+          <p>Amb el kit per cuinar. El plat ja cuinat costa 2&nbsp;&euro; m&eacute;s per &agrave;pat. Descomptes per a estudiants i pisos compartits, fins a un 20%.</p>
+        </div>
+        <p class="kh-cta-row"><a class="kk-btn kk-btn--cta" href="plans/">Comen&ccedil;a avui</a></p>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

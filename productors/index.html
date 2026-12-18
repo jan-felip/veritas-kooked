@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Productors · Veritas Kooked</title>
+  <link rel="icon" href="../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/vendor/lenis/lenis.css">
+  <link rel="stylesheet" href="../assets/css/kooked-base.css">
+  <link rel="stylesheet" href="../assets/css/kooked-inner.css">
+  <script src="../assets/js/sprite.js" defer></script>
+  <script src="../assets/data/botigues.js" defer></script>
+  <script src="../assets/data/codis-postals.js" defer></script>
+  <script src="../assets/js/address.js" defer></script>
+  <script src="../assets/js/app.js" defer></script>
+  <script src="../assets/vendor/lenis/lenis.min.js" defer></script>
+  <script src="../assets/js/scroll.js" defer></script>
+</head>
+<body data-page="productors" data-brand="kooked">
+  <div id="site-header"></div>
+
+  <main id="main" class="kk-inner kk-inner--productors">
+    <section class="kk-container kk-section" hidden>
+      <div id="prodLoc"></div>
+    </section>
+
+    <section class="kk-container kk-section">
+      <div class="kk-split">
+        <div>
+          <p class="kk-eyebrow">Producte local</p>
+          <h1 class="kk-h1">Qui fa els plats</h1>
+          <p class="kk-lead">Cada plat té el nom del productor, el poble i els quilòmetres. Toca un productor per veure d'on ve.</p>
+          <p class="kk-small">En aquest prototip, els productors són d'exemple i se situen de manera aproximada al voltant de la teva adreça. La bandera indica la comunitat on es produeix, no on és la botiga.</p>
+          <div class="kpis kk-kpis">
+            <div class="kpi kk-card"><span class="kpi__n" id="countCamp">0</span><span>productors a menys de 30 km</span></div>
+            <div class="kpi kk-card"><span class="kpi__n" id="countKm0">0</span><span>productors Km 0 (menys de 100 km)</span></div>
+            <div class="kpi kk-card"><span class="kpi__n">≤ 5 km</span><span>de la botiga a casa teva</span></div>
+          </div>
+        </div>
+        <div class="ringmap kk-map" id="ringMap"></div>
+      </div>
+    </section>
+
+    <section class="kk-container kk-section">
+      <h2 class="kk-h2">Què vol dir local</h2>
+      <div class="grid grid-3 tiers kk-tiers">
+        <div class="tiercard tiercard--camp"><span class="seal seal--camp seal--lg"><b id="tierCampName">Del Camp</b><span>≤ 30 km</span></span><p id="tierCampText">Del Camp de Tarragona: Baix Camp, Alt Camp, Priorat i Conca.</p></div>
+        <div class="tiercard tiercard--km0"><span class="seal seal--km0 seal--lg"><b>Km 0</b><span>≤ 100 km</span></span><p id="tierKm0Text">El criteri habitual de km 0. Hi entren l'Ebre, l'Urgell i el Penedès.</p></div>
+        <div class="tiercard tiercard--home"><span class="seal seal--home seal--lg"><b>A prop</b><span>≤ 5 km</span></span><p>El kit o el plat surt de la botiga Veritas més propera a casa teva.</p></div>
+      </div>
+    </section>
+
+    <section class="kk-band">
+      <div class="kk-container">
+        <div class="kk-menu__bar">
+          <h2 class="kk-h3 kk-menu__day">Tots els productors</h2>
+          <div class="filters kk-filters" id="tierFilter" role="group" aria-label="Filtra per distància">
+            <button class="chip kk-pill" data-tier="all" aria-pressed="true">Tots (<span id="countAll">0</span>)</button>
+            <button class="chip kk-pill" data-tier="camp" aria-pressed="false" id="tierCampChip">Del Camp</button>
+            <button class="chip kk-pill" data-tier="km0" aria-pressed="false">Km 0</button>
+          </div>
+        </div>
+        <div class="grid grid-4 kk-producers" id="producerGrid"></div>
+      </div>
+    </section>
+
+    <section class="kk-container kk-section">
+      <h2 class="kk-h2">Com ho fem</h2>
+      <div class="steps kk-steps">
+        <div class="step kk-card"><div class="step__n">1</div><h3 class="kk-h3">Origen amb nom</h3><p>Cada plat diu qui ha fet l'ingredient principal i a quants km és.</p></div>
+        <div class="step kk-card"><div class="step__n">2</div><h3 class="kk-h3">Surt de la botiga del barri</h3><p>Els plats ja cuinats es fan a la cuina de Veritas de Lliçà d'Amunt i arriben a les botigues, igual que els kits. Te'ls portem des de la més propera.</p></div>
+        <div class="step kk-card"><div class="step__n">3</div><h3 class="kk-h3">S'indica al repartiment</h3><p>La bossa porta un adhesiu amb els productors. A l'avís de l'app també hi surten.</p></div>
+        <div class="step kk-card"><div class="step__n">4</div><h3 class="kk-h3">Coneix-los en persona</h3><p>Una visita al mes a un productor, per a subscriptors (idea del prototip).</p></div>
+      </div>
+      <p class="kk-small kk-center">Productors, poblacions i distàncies són d'exemple en aquest prototip.</p>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

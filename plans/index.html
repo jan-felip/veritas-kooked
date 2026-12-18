@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plans i preus · Veritas Kooked</title>
+  <link rel="icon" href="../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/vendor/lenis/lenis.css">
+  <link rel="stylesheet" href="../assets/css/kooked-base.css">
+  <link rel="stylesheet" href="../assets/css/kooked-inner.css">
+  <script src="../assets/js/sprite.js" defer></script>
+  <script src="../assets/data/botigues.js" defer></script>
+  <script src="../assets/data/codis-postals.js" defer></script>
+  <script src="../assets/js/address.js" defer></script>
+  <script src="../assets/js/app.js" defer></script>
+  <script src="../assets/vendor/lenis/lenis.min.js" defer></script>
+  <script src="../assets/js/scroll.js" defer></script>
+</head>
+<body data-page="plans" data-brand="kooked">
+  <div id="site-header"></div>
+
+  <main id="main" class="kk-inner kk-inner--plans">
+    <section class="kk-container kk-section">
+      <header class="kk-page-head kk-center">
+        <h1 class="kk-h1">Tria el teu pla</h1>
+        <p class="kk-lead">Com més llarg el pla, més baix el preu. Pausa o cancel·la quan vulguis.</p>
+      </header>
+
+      <div class="kk-plans">
+        <div class="kk-plans__row">
+          <h2 class="kk-plans__label">Pagament</h2>
+          <div class="kk-pills" id="freqToggle" role="group" aria-label="Freqüència de pagament">
+            <button type="button" class="kk-pill" data-freq="setmanal">Setmanal</button>
+            <button type="button" class="kk-pill" data-freq="mensual">Mensual</button>
+            <button type="button" class="kk-pill" data-freq="trimestral">Trimestral</button>
+          </div>
+        </div>
+        <p class="kk-plans__hint">Setmanal: sense permanència. Mensual: entrega inclosa. Trimestral: el preu més baix.</p>
+
+        <h2 class="kk-plans__label kk-plans__label--block">Àpats per setmana</h2>
+        <div class="kk-planlist" role="radiogroup" aria-label="Àpats per setmana">
+          <div class="plan kk-plan" data-meals="5" role="radio" tabindex="0">
+            <h3 class="kk-plan__name">Només sopars</h3>
+            <p class="kk-plan__meals">5 àpats / setmana</p>
+            <div class="plan__price kk-plan__price">—</div>
+            <div class="kk-plan__unit">per àpat</div>
+            <p class="kk-plan__week"><b class="plan__week"></b></p>
+            <ul class="kk-plan__list"><li>Sopar de dilluns a divendres</li><li>Entrega a les 21 h</li><li>Per si plegues tard</li></ul>
+          </div>
+          <div class="plan kk-plan" data-meals="7" role="radio" tabindex="0">
+            <span class="plan__ribbon kk-plan__ribbon">El més triat</span>
+            <h3 class="kk-plan__name">Sopars + 2 tupers</h3>
+            <p class="kk-plan__meals">7 àpats / setmana</p>
+            <div class="plan__price kk-plan__price">—</div>
+            <div class="kk-plan__unit">per àpat</div>
+            <p class="kk-plan__week"><b class="plan__week"></b></p>
+            <ul class="kk-plan__list"><li>Sopars entre setmana</li><li>2 tupers per al dinar</li><li>Recollida a la botiga</li></ul>
+          </div>
+          <div class="plan kk-plan" data-meals="10" role="radio" tabindex="0">
+            <h3 class="kk-plan__name">Dinar i sopar</h3>
+            <p class="kk-plan__meals">10 àpats / setmana</p>
+            <div class="plan__price kk-plan__price">—</div>
+            <div class="kk-plan__unit">per àpat</div>
+            <p class="kk-plan__week"><b class="plan__week"></b></p>
+            <ul class="kk-plan__list"><li>Dinar i sopar de dilluns a divendres</li><li>Berenar local inclòs</li><li>Plats amb proteïna</li></ul>
+          </div>
+        </div>
+
+        <aside class="kk-pricecard" aria-label="Resum del pla">
+          <h2 class="kk-pricecard__title">El teu pla</h2>
+          <div id="summary" aria-live="polite"></div>
+        </aside>
+        <p class="kk-center kk-plans__cta"><a class="kk-btn kk-btn--cta" href="../nevera/">Continua: la meva nevera</a></p>
+      </div>
+    </section>
+
+    <section class="kk-container kk-section kk-kitblock-wrap">
+      <div class="kk-card kk-kitblock">
+        <div>
+          <h2 class="kk-h3 kk-kitblock__title">Kit per cuinar o ja cuinat</h2>
+          <p>Cada plat el pots triar com a kit per cuinar o ja cuinat. Un kit costa 2,00 € menys per ració que el mateix plat ja cuinat, i ho decideixes plat a plat al menú.</p>
+        </div>
+        <div class="kk-kitblock__cols">
+          <div><span class="kk-badge kk-badge--kit">Kit per cuinar</span><p>Ingredients i recepta impresa. Cuines en uns 15 minuts. −2,00 € per ració.</p></div>
+          <div><span class="kk-badge kk-badge--cuinat">Ja cuinat</span><p>Plat cuinat a la cuina de Veritas, llest per escalfar. Preu del pla.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="kk-container kk-section">
+      <h2 class="kk-h2">Descomptes</h2>
+      <div class="kk-grid-2">
+        <div class="kk-card">
+          <h3 class="kk-h3">Tarifa estudiant</h3>
+          <p>−10% amb el correu de la teva universitat.</p>
+          <label class="checkline"><input type="checkbox" id="student"> <span>Sóc estudiant</span></label>
+          <form id="emailForm" class="kk-form">
+            <label for="uniEmail">Correu de la universitat</label>
+            <input id="uniEmail" type="email" placeholder="nom@universitat.cat" autocomplete="email">
+            <button class="kk-btn" type="submit">Verifica</button>
+          </form>
+        </div>
+        <div class="kk-card">
+          <h3 class="kk-h3">Pack pis</h3>
+          <p>−10% si us hi apunteu 3 o més del mateix pis. Els descomptes se sumen fins a −20%.</p>
+          <label class="checkline"><input type="checkbox" id="flat"> <span>Som 3 o més al pis</span></label>
+          <h3 class="kk-h3 kk-mt">Codi d'amic</h3>
+          <form id="friendForm" class="kk-form">
+            <label for="friend">Codi</label>
+            <input id="friend" placeholder="Ex.: VAPX7K2Q" autocomplete="off">
+            <button class="kk-btn" type="submit">Aplica</button>
+          </form>
+        </div>
+      </div>
+      <div class="kk-card kk-included">
+        <h3 class="kk-h3">Sempre inclòs</h3>
+        <div class="kk-included__grid">
+          <p>Pausa una setmana si marxes de viatge.</p>
+          <p>Cada plat diu el productor i els km.</p>
+          <p>Cada setmana et proposem un menú, i el pots canviar fins dissabte a les 12 h.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

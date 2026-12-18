@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menú setmanal · Veritas Kooked</title>
+  <link rel="icon" href="../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/vendor/lenis/lenis.css">
+  <link rel="stylesheet" href="../assets/css/kooked-base.css">
+  <link rel="stylesheet" href="../assets/css/kooked-inner.css">
+  <script src="../assets/js/sprite.js" defer></script>
+  <script src="../assets/data/botigues.js" defer></script>
+  <script src="../assets/data/codis-postals.js" defer></script>
+  <script src="../assets/js/address.js" defer></script>
+  <script src="../assets/js/app.js" defer></script>
+  <script src="../assets/vendor/lenis/lenis.min.js" defer></script>
+  <script src="../assets/js/scroll.js" defer></script>
+</head>
+<body data-page="menu" data-brand="kooked">
+  <div id="site-header"></div>
+
+  <main id="main" class="kk-inner kk-inner--menu">
+    <div class="kk-menuband">
+      <h1 class="kk-menuband__title">Munta la teva setmana</h1>
+      <p class="kk-menuband__lead">Tria un dia i afegeix-hi plats. Cada plat el pots demanar com a kit per cuinar o ja cuinat. Tot surt de la teva botiga Veritas.</p>
+    </div>
+
+    <div class="kk-menu">
+      <div class="kk-menu__main">
+        <div class="days kk-days" id="days" role="group" aria-label="Dies de la setmana"></div>
+
+        <div class="kk-menu__bar">
+          <h2 id="dayTitle" class="kk-h3 kk-menu__day">Dilluns</h2>
+          <button class="kk-btn kk-btn--green" id="autoBtn">Munta-me la setmana</button>
+        </div>
+        <p id="awayNote" class="kk-note" hidden>Aquest dia el tens marcat com a dia fora de casa. Si hi afegeixes un plat, el desmarquem.</p>
+
+        <div class="filters kk-filters" id="filters" role="group" aria-label="Filtres">
+          <button class="chip kk-pill chip--local" data-f="camp" id="campChip">Del Camp (≤ 30 km)</button>
+          <button class="chip kk-pill" data-f="kit">Kit per cuinar</button>
+          <button class="chip kk-pill" data-f="cuinat">Ja cuinat</button>
+          <button class="chip kk-pill" data-f="rapid">Poc temps</button>
+          <button class="chip kk-pill" data-f="tupper">Tupper per al dinar</button>
+          <button class="chip kk-pill" data-f="veggie">Vegetarià</button>
+          <button class="chip kk-pill" data-f="gym">Post-gimnàs</button>
+          <button class="chip kk-pill" data-f="berenar">Berenar</button>
+        </div>
+
+        <div class="kk-dishgrid" id="menuGrid" aria-live="polite"></div>
+      </div>
+
+      <aside class="kk-card kk-weekaside" aria-label="La meva setmana">
+        <div class="kk-deadline">Es tanca dissabte a les 12 h</div>
+        <h2 class="kk-h3">La meva setmana</h2>
+        <ul class="week-list" id="weekList"></ul>
+        <div id="weekStats"></div>
+        <div class="kk-weekaside__actions">
+          <button class="kk-btn kk-btn--cta" id="confirmBtn">Tria l'entrega</button>
+          <button class="kk-btn" id="clearBtn">Buida la setmana</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>
